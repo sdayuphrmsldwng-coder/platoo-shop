@@ -1,0 +1,179 @@
+<!-- ... existing code ... -->
+            <!-- Desktop Quick Navigation -->
+            <nav class="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-300">
+                <a href="#packages" class="hover:text-purple-400 transition-colors">แพ็กเกจ</a>
+                <a href="#conditions" class="hover:text-purple-400 transition-colors">เงื่อนไข</a>
+                <a href="#how-to-order" class="hover:text-purple-400 transition-colors">วิธีสั่งซื้อ</a>
+                <button type="button" onclick="openMemberModal()" id="desktopMemberBtn" class="glass-card hover:border-cyan-400 text-cyan-300 hover:text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-user text-cyan-400"></i> <span>เข้าสู่ระบบ / สมัครสมาชิก</span>
+                </button>
+                <a href="#order-form" class="btn-gradient text-white px-5 py-2.5 rounded-xl shadow-neon">
+                    สั่งซื้อเลย
+                </a>
+            </nav>
+
+            <!-- Mobile Action Buttons -->
+            <div class="flex md:hidden items-center gap-2">
+                <button type="button" onclick="openMemberModal()" id="mobileMemberBtn" class="glass-card text-cyan-300 px-3 py-2.5 rounded-xl border border-cyan-500/40 flex items-center gap-1.5 text-xs font-bold" aria-label="ระบบสมาชิก">
+                    <i class="fa-solid fa-user text-cyan-400"></i>
+                </button>
+                <a href="#order-form" class="btn-gradient text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-neon">
+                    สั่งซื้อเลย
+                </a>
+            </div>
+        </div>
+    </header>
+<!-- ... existing code ... -->
+    <!-- Discreet Admin Entrance in Footer -->
+    <footer class="border-t border-purple-900/40 bg-[#080512] py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p>© 2026 PlaToo Shop. บริการเติม Robux ราคาสุดคุ้ม เติมไว ปลอดภัย 100%</p>
+            <button type="button" onclick="navigateToAdminPortal()" title="Admin Portal" class="text-slate-700 hover:text-purple-400 transition-colors p-1.5 rounded-lg" aria-label="ทางเข้าผู้ดูแลระบบ">
+                <i class="fa-solid fa-lock text-[11px]"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Dedicated Full-Screen Admin Login Portal (#admin) -->
+    <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070412] bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.22),_transparent_60%)]">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-neon-strong border border-purple-500/50 relative">
+            <!-- Step 1: Login Form -->
+            <div id="adminLoginStep">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-white text-3xl mb-3 shadow-neon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">PlaToo Shop — Admin Portal</h3>
+                    <p class="text-xs text-slate-400 mt-1">พื้นที่สำหรับผู้ดูแลระบบเท่านั้น • PIN 8 หลัก (ค่าเริ่มต้น: 24082007)</p>
+                </div>
+                <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                    <div class="relative">
+                        <input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" pattern="\d{8}" placeholder="••••••••" autofocus
+                            class="w-full text-center tracking-[0.35em] text-xl font-extrabold py-3.5 px-10 rounded-2xl bg-[#0b0718] border border-purple-700/80 text-white focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/30">
+                        <button type="button" onclick="togglePinVisibility('adminPinInput', 'adminPinEyeIcon')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors" aria-label="แสดงหรือซ่อนรหัส">
+                            <i id="adminPinEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="pinErrorMsg" class="text-xs text-rose-400 text-center hidden">รหัส PIN 8 หลักไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+                    <button type="submit" class="w-full py-3.5 rounded-2xl btn-gradient text-white font-bold shadow-neon">
+                        เข้าสู่ระบบหลังบ้าน
+                    </button>
+                    <div class="flex flex-col gap-2 pt-2">
+                        <button type="button" onclick="showAdminRecoveryStep()" class="w-full text-xs text-purple-300 hover:text-pink-400 font-semibold transition-colors">
+                            <i class="fa-solid fa-key mr-1"></i> ลืมรหัส PIN? (กู้คืน)
+                        </button>
+                        <button type="button" onclick="backToStorefront()" class="w-full py-2.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/70 border border-purple-800/60 text-xs text-slate-300 hover:text-white font-semibold transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> กลับหน้าหลักลูกค้า
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Recovery Form -->
+            <div id="adminRecoveryStep" class="hidden">
+                <div class="text-center mb-5">
+                    <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-pink-600 flex items-center justify-center text-white text-2xl mb-3 shadow-neon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">กู้คืนรหัส PIN</h3>
+                    <p class="text-xs text-slate-400 mt-1">กรอกรหัสกู้คืน (Recovery Code) เพื่อตั้ง PIN 8 หลักใหม่</p>
+                </div>
+                <form onsubmit="handleAdminRecovery(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-purple-300 mb-1">รหัสกู้คืน (ค่าเริ่มต้น: PLATOO-RESET-2026)</label>
+                        <input type="text" id="recoveryCodeInput" required placeholder="กรอก Recovery Code"
+                            class="w-full px-4 py-2.5 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-purple-300 mb-1">ตั้งรหัส PIN 8 หลักใหม่</label>
+                        <div class="relative">
+                            <input type="password" id="recoveryNewPinInput" required maxlength="8" inputmode="numeric" pattern="\d{8}" placeholder="ตัวเลข 8 หลัก"
+                                class="w-full px-4 pr-10 py-2.5 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm tracking-widest focus:outline-none focus:border-pink-500">
+                            <button type="button" onclick="togglePinVisibility('recoveryNewPinInput', 'recoveryPinEyeIcon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                                <i id="recoveryPinEyeIcon" class="fa-solid fa-eye text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="recoveryErrorMsg" class="text-xs text-rose-400 text-center hidden"></p>
+                    <p id="recoverySuccessMsg" class="text-xs text-emerald-400 text-center hidden font-semibold"></p>
+                    <button type="submit" class="w-full py-3 rounded-2xl btn-gradient text-white font-bold shadow-neon text-sm">
+                        ยืนยันกู้คืนและเข้าสู่ระบบ
+                    </button>
+                    <button type="button" onclick="showAdminLoginStep()" class="w-full text-xs text-slate-400 hover:text-white font-semibold transition-colors pt-1">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> กลับไปหน้าล็อกอิน
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+<!-- ... existing code ... -->
+                <!-- Tab 5: Shop Settings -->
+                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                    <!-- Direct Admin Access Info -->
+                    <div class="bg-purple-950/40 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="text-xs text-slate-200 space-y-1">
+                            <p class="font-bold text-purple-300"><i class="fa-solid fa-door-open mr-1.5"></i> ช่องทางเข้าสู่ระบบหลังบ้าน (แยกจากหน้าร้านลูกค้า)</p>
+                            <p>เข้าได้ผ่านลิงก์ต่อท้าย <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-pink-300 font-bold">#admin</code> • กดคีย์ลัด <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-cyan-300 font-bold">Ctrl + Shift + A</code> • หรือคลิกไอคอนแม่กุญแจเล็ก ๆ ที่มุมล่างขวาของหน้าเว็บ</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="backToStorefront()" class="px-3.5 py-2 rounded-xl bg-purple-900/60 hover:bg-purple-800 border border-purple-700/60 text-xs font-bold text-white transition-colors">
+                                <i class="fa-solid fa-store mr-1"></i> กลับหน้าร้าน
+                            </button>
+                            <button type="button" onclick="logoutAdminPortal()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white transition-colors">
+                                <i class="fa-solid fa-right-from-bracket mr-1"></i> ออกจากระบบแอดมิน
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+<!-- ... existing code ... -->
+        function navigateToAdminPortal() {
+            if (window.location.hash !== '#admin') {
+                window.location.hash = '#admin';
+            } else {
+                openAdminModal();
+            }
+        }
+
+        function backToStorefront() {
+            closeAdminPinModal();
+            if (typeof closeAdminPanel === 'function') {
+                closeAdminPanel();
+            }
+            if (window.location.hash === '#admin') {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        function logoutAdminPortal() {
+            if (typeof closeAdminPanel === 'function') {
+                closeAdminPanel();
+            }
+            openAdminModal();
+        }
+
+        function handleAdminHashRoute() {
+            if (window.location.hash === '#admin') {
+                openAdminModal();
+            }
+        }
+
+        window.addEventListener('hashchange', handleAdminHashRoute);
+        document.addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+                e.preventDefault();
+                navigateToAdminPortal();
+            }
+        });
+
+        // Initialize Page
+        renderPackagesGrid('all');
+        populatePackageDropdown();
+        syncFeaturedCards();
+        updateTotal();
+        updateAdminBadge();
+        updateHeaderMemberUI();
+        handleAdminHashRoute();
+    </script>
+</body>
+</html>
