@@ -1,4 +1,63 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlaToo Shop - บริการเติม Robux ราคาสุดคุ้ม</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #070412;
+            background-image:
+                radial-gradient(ellipse at top left, rgba(139, 92, 246, 0.18), transparent 45%),
+                radial-gradient(ellipse at bottom right, rgba(236, 72, 153, 0.14), transparent 45%);
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        .glass-card {
+            background: rgba(17, 10, 38, 0.72);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.28);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .btn-gradient:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        .shadow-neon {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+        }
+        .shadow-neon-strong {
+            box-shadow: 0 0 35px rgba(236, 72, 153, 0.35), 0 0 18px rgba(139, 92, 246, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-[#080512]/85 backdrop-blur-md border-b border-purple-900/40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-white text-xl shadow-neon">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-extrabold text-white leading-tight group-hover:text-pink-400 transition-colors">PlaToo Shop</h1>
+                    <p class="text-[10px] text-purple-300 font-medium">เติม Robux ไว ปลอดภัย 100%</p>
+                </div>
+            </a>
+
             <!-- Desktop Quick Navigation -->
             <nav class="hidden md:flex items-center gap-4 text-sm font-semibold text-slate-300">
                 <a href="#packages" class="hover:text-purple-400 transition-colors">แพ็กเกจ</a>
@@ -23,7 +82,125 @@
             </div>
         </div>
     </header>
-<!-- ... existing code ... -->
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-14">
+
+        <!-- Hero Section -->
+        <section class="text-center py-6 sm:py-10 space-y-5">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-purple-950/70 border border-purple-500/40 text-purple-300">
+                <i class="fa-solid fa-bolt text-amber-400"></i> บริการเติม Robux อัตโนมัติ รวดเร็ว ปลอดภัย
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+                เติม <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400">Robux</span> ราคาสุดคุ้ม<br>
+                มั่นใจได้ 100% ที่ PlaToo Shop
+            </h2>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+                เลือกแพ็กเกจที่ต้องการ กรอกชื่อตัวละคร Roblox และส่งสลิปโอนเงิน ทีมงานพร้อมตรวจสอบและเติมให้ไวที่สุด
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <a href="#packages" class="btn-gradient text-white font-bold px-6 py-3 rounded-2xl shadow-neon">
+                    <i class="fa-solid fa-tags mr-1.5"></i> ดูแพ็กเกจทั้งหมด
+                </a>
+                <a href="#order-form" class="glass-card hover:border-pink-400 text-white font-bold px-6 py-3 rounded-2xl transition-colors">
+                    <i class="fa-solid fa-cart-shopping mr-1.5 text-pink-400"></i> สั่งซื้อทันที
+                </a>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-white"><i class="fa-solid fa-cubes text-purple-400 mr-2"></i>แพ็กเกจเติม Robux</h3>
+                    <p class="text-xs text-slate-400 mt-1">คลิกเลือกแพ็กเกจที่ต้องการเพื่อนำไปกรอกในแบบฟอร์มสั่งซื้อ</p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" onclick="renderPackagesGrid('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-600 text-white">ทั้งหมด</button>
+                    <button type="button" onclick="renderPackagesGrid('gamepass')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white">Gamepass</button>
+                    <button type="button" onclick="renderPackagesGrid('idpass')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold glass-card text-slate-300 hover:text-white">ID-Pass</button>
+                </div>
+            </div>
+
+            <div id="packagesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Packages rendered by JS -->
+            </div>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order-form" class="glass-card rounded-3xl p-6 sm:p-8 border border-purple-500/40 shadow-neon">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="text-center">
+                    <h3 class="text-2xl font-extrabold text-white"><i class="fa-solid fa-bag-shopping text-pink-400 mr-2"></i>แบบฟอร์มสั่งซื้อ</h3>
+                    <p class="text-xs text-slate-400 mt-1">กรอกข้อมูลให้ครบถ้วน ระบบจะบันทึกคำสั่งซื้อและสรุปรายละเอียดให้คุณคัดลอกส่งแอดมิน</p>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-purple-300 mb-1.5">เลือกแพ็กเกจ *</label>
+                        <select id="orderPackageSelect" onchange="updateTotal()" required
+                            class="w-full px-4 py-3 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm focus:outline-none focus:border-pink-500">
+                        </select>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-purple-300 mb-1.5">ชื่อตัวละคร Roblox (Username) *</label>
+                            <input type="text" id="orderUsername" required placeholder="เช่น PlaToo_TH"
+                                class="w-full px-4 py-3 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm focus:outline-none focus:border-pink-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-purple-300 mb-1.5">ช่องทางติดต่อ (LINE / FB / เบอร์) *</label>
+                            <input type="text" id="orderContact" required placeholder="เช่น LINE: @platoo"
+                                class="w-full px-4 py-3 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm focus:outline-none focus:border-pink-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-purple-300 mb-1.5">หมายเหตุ / ลิงก์ Gamepass (ถ้ามี)</label>
+                        <input type="text" id="orderNote" placeholder="แนบลิงก์ หรือข้อความถึงแอดมิน"
+                            class="w-full px-4 py-3 rounded-xl bg-[#0b0718] border border-purple-700/80 text-white text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 rounded-2xl bg-purple-950/50 border border-purple-600/40">
+                        <span class="text-sm font-semibold text-slate-300">ยอดที่ต้องชำระ</span>
+                        <span id="orderTotalText" class="text-2xl font-extrabold text-pink-400">฿0</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-2xl btn-gradient text-white font-bold shadow-neon text-base">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> ยืนยันคำสั่งซื้อ
+                    </button>
+                </form>
+
+                <div id="orderSuccessBox" class="hidden p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/50 text-xs text-emerald-200 space-y-2">
+                    <p class="font-bold text-sm text-emerald-400"><i class="fa-solid fa-circle-check mr-1.5"></i> สร้างคำสั่งซื้อสำเร็จแล้ว!</p>
+                    <pre id="orderSummaryText" class="whitespace-pre-wrap bg-[#070412] p-3 rounded-xl text-slate-200 border border-emerald-800/50"></pre>
+                    <button type="button" onclick="copyOrderSummary()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
+                        <i class="fa-solid fa-copy mr-1.5"></i> คัดลอกรายละเอียดส่งให้แอดมิน
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conditions & How to order -->
+        <section class="grid md:grid-cols-2 gap-6">
+            <div id="conditions" class="glass-card rounded-3xl p-6 space-y-3">
+                <h3 class="text-xl font-extrabold text-white"><i class="fa-solid fa-shield-cat text-cyan-400 mr-2"></i>เงื่อนไขการเติม</h3>
+                <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                    <li>เติมแบบ <strong class="text-white">Gamepass</strong> ไม่ต้องใช้รหัสผ่าน รอเข้าภายใน 5-7 วัน</li>
+                    <li>เติมแบบ <strong class="text-white">ID-Pass</strong> กรุณาปิด 2-Step Verification ชั่วคราวก่อนส่งงาน</li>
+                    <li>ตรวจสอบชื่อตัวละครให้ถูกต้อง หากกรอกผิดทางร้านขอสงวนสิทธิ์ไม่คืนเงิน</li>
+                </ul>
+            </div>
+            <div id="how-to-order" class="glass-card rounded-3xl p-6 space-y-3">
+                <h3 class="text-xl font-extrabold text-white"><i class="fa-solid fa-list-check text-pink-400 mr-2"></i>วิธีสั่งซื้อ</h3>
+                <ol class="text-sm text-slate-300 space-y-2 list-decimal list-inside">
+                    <li>เลือกแพ็กเกจ Robux ที่ต้องการจากด้านบน</li>
+                    <li>กรอกชื่อตัวละคร Roblox และช่องทางติดต่อในแบบฟอร์ม</li>
+                    <li>กด <strong class="text-white">ยืนยันคำสั่งซื้อ</strong> แล้วคัดลอกข้อความส่งเข้าแชทแอดมินพร้อมสลิปโอนเงิน</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
     <!-- Discreet Admin Entrance in Footer -->
     <footer class="border-t border-purple-900/40 bg-[#080512] py-6 mt-12">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
@@ -33,6 +210,26 @@
             </button>
         </div>
     </footer>
+
+    <!-- Member Login Modal -->
+    <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 border border-cyan-500/40 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-user-astronaut text-cyan-400 mr-2"></i>ระบบสมาชิก</h3>
+                <button type="button" onclick="closeMemberModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleMemberLogin(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-cyan-300 mb-1">ชื่อผู้ใช้ / เบอร์โทร</label>
+                    <input type="text" id="memberNameInput" required placeholder="กรอกชื่อของคุณ"
+                        class="w-full px-4 py-2.5 rounded-xl bg-[#0b0718] border border-cyan-700/60 text-white text-sm focus:outline-none focus:border-cyan-400">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-sm">
+                    เข้าสู่ระบบสมาชิก
+                </button>
+            </form>
+        </div>
+    </div>
 
     <!-- Dedicated Full-Screen Admin Login Portal (#admin) -->
     <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#070412] bg-[radial-gradient(ellipse_at_top,_rgba(139,92,246,0.22),_transparent_60%)]">
@@ -48,7 +245,7 @@
                 </div>
                 <form onsubmit="verifyAdminPin(event)" class="space-y-4">
                     <div class="relative">
-                        <input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" pattern="\d{8}" placeholder="••••••••" autofocus
+                        <input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" pattern="\d{8}" placeholder="••••••••"
                             class="w-full text-center tracking-[0.35em] text-xl font-extrabold py-3.5 px-10 rounded-2xl bg-[#0b0718] border border-purple-700/80 text-white focus:outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-500/30">
                         <button type="button" onclick="togglePinVisibility('adminPinInput', 'adminPinEyeIcon')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors" aria-label="แสดงหรือซ่อนรหัส">
                             <i id="adminPinEyeIcon" class="fa-solid fa-eye"></i>
@@ -106,27 +303,260 @@
             </div>
         </div>
     </div>
-<!-- ... existing code ... -->
-                <!-- Tab 5: Shop Settings -->
-                <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
-                    <!-- Direct Admin Access Info -->
-                    <div class="bg-purple-950/40 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="text-xs text-slate-200 space-y-1">
-                            <p class="font-bold text-purple-300"><i class="fa-solid fa-door-open mr-1.5"></i> ช่องทางเข้าสู่ระบบหลังบ้าน (แยกจากหน้าร้านลูกค้า)</p>
-                            <p>เข้าได้ผ่านลิงก์ต่อท้าย <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-pink-300 font-bold">#admin</code> • กดคีย์ลัด <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-cyan-300 font-bold">Ctrl + Shift + A</code> • หรือคลิกไอคอนแม่กุญแจเล็ก ๆ ที่มุมล่างขวาของหน้าเว็บ</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="backToStorefront()" class="px-3.5 py-2 rounded-xl bg-purple-900/60 hover:bg-purple-800 border border-purple-700/60 text-xs font-bold text-white transition-colors">
-                                <i class="fa-solid fa-store mr-1"></i> กลับหน้าร้าน
-                            </button>
-                            <button type="button" onclick="logoutAdminPortal()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white transition-colors">
-                                <i class="fa-solid fa-right-from-bracket mr-1"></i> ออกจากระบบแอดมิน
-                            </button>
-                        </div>
-                    </div>
 
-                    <div class="grid md:grid-cols-2 gap-5">
-<!-- ... existing code ... -->
+    <!-- Admin Dashboard Panel -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-[#070412] overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-5 rounded-3xl border border-purple-500/40">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white"><i class="fa-solid fa-gauge-high text-pink-400 mr-2"></i>Admin Portal — PlaToo Shop</h2>
+                    <p class="text-xs text-slate-400">จัดการคำสั่งซื้อในเบราว์เซอร์นี้ (localStorage)</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="backToStorefront()" class="px-3.5 py-2 rounded-xl bg-purple-900/60 hover:bg-purple-800 border border-purple-700/60 text-xs font-bold text-white transition-colors">
+                        <i class="fa-solid fa-store mr-1"></i> กลับหน้าร้าน
+                    </button>
+                    <button type="button" onclick="logoutAdminPortal()" class="px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white transition-colors">
+                        <i class="fa-solid fa-right-from-bracket mr-1"></i> ออกจากระบบแอดมิน
+                    </button>
+                </div>
+            </div>
+
+            <!-- Orders List -->
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-extrabold text-white">รายการคำสั่งซื้อ (<span id="adminOrdersCount">0</span>)</h3>
+                    <button type="button" onclick="clearAllOrders()" class="text-xs text-rose-400 hover:underline">ล้างรายการทั้งหมด</button>
+                </div>
+                <div id="adminOrdersList" class="space-y-3 text-sm text-slate-300"></div>
+            </div>
+
+            <!-- Direct Admin Access Info -->
+            <div class="bg-purple-950/40 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-200 space-y-1">
+                    <p class="font-bold text-purple-300"><i class="fa-solid fa-door-open mr-1.5"></i> ช่องทางเข้าสู่ระบบหลังบ้าน (แยกจากหน้าร้านลูกค้า)</p>
+                    <p>เข้าได้ผ่านลิงก์ต่อท้าย <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-pink-300 font-bold">#admin</code> • กดคีย์ลัด <code class="px-1.5 py-0.5 rounded bg-[#0b0718] text-cyan-300 font-bold">Ctrl + Shift + A</code> • หรือคลิกไอคอนแม่กุญแจเล็ก ๆ ที่มุมล่างขวาของหน้าเว็บ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_PACKAGES = [
+            { id: 'gp-400', name: '400 Robux (Gamepass)', type: 'gamepass', price: 110, badge: 'ยอดนิยม' },
+            { id: 'gp-800', name: '800 Robux (Gamepass)', type: 'gamepass', price: 215, badge: 'คุ้มสุด' },
+            { id: 'gp-1700', name: '1,700 Robux (Gamepass)', type: 'gamepass', price: 440, badge: 'แนะนำ' },
+            { id: 'id-400', name: '400 Robux (ID-Pass)', type: 'idpass', price: 125, badge: 'เข้าไว' },
+            { id: 'id-800', name: '800 Robux (ID-Pass)', type: 'idpass', price: 245, badge: 'เข้าไว' },
+            { id: 'id-1700', name: '1,700 Robux (ID-Pass)', type: 'idpass', price: 490, badge: 'เข้าไว' }
+        ];
+
+        const STORAGE_PIN_KEY = 'platoo_admin_pin';
+        const STORAGE_ORDERS_KEY = 'platoo_orders';
+        const STORAGE_MEMBER_KEY = 'platoo_member';
+        const RECOVERY_CODE = 'PLATOO-RESET-2026';
+
+        function getAdminPin() {
+            return localStorage.getItem(STORAGE_PIN_KEY) || '24082007';
+        }
+
+        function getOrders() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_ORDERS_KEY)) || []; }
+            catch { return []; }
+        }
+
+        function renderPackagesGrid(filter = 'all') {
+            const grid = document.getElementById('packagesGrid');
+            const list = filter === 'all' ? DEFAULT_PACKAGES : DEFAULT_PACKAGES.filter(p => p.type === filter);
+            grid.innerHTML = list.map(pkg => `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-pink-500/60 transition-all">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-900/70 text-purple-200 border border-purple-500/30">${pkg.type === 'gamepass' ? 'Gamepass' : 'ID-Pass'}</span>
+                            <span class="text-[11px] font-bold text-pink-400">${pkg.badge}</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-white">${pkg.name}</h4>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-purple-900/40">
+                        <span class="text-2xl font-extrabold text-cyan-300">฿${pkg.price}</span>
+                        <button type="button" onclick="selectPackage('${pkg.id}')" class="px-4 py-2 rounded-xl btn-gradient text-white text-xs font-bold">
+                            เลือกแพ็กเกจ
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populatePackageDropdown() {
+            const select = document.getElementById('orderPackageSelect');
+            select.innerHTML = DEFAULT_PACKAGES.map(p => `<option value="${p.id}">${p.name} — ฿${p.price}</option>`).join('');
+        }
+
+        function selectPackage(id) {
+            document.getElementById('orderPackageSelect').value = id;
+            updateTotal();
+            document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateTotal() {
+            const id = document.getElementById('orderPackageSelect').value;
+            const pkg = DEFAULT_PACKAGES.find(p => p.id === id) || DEFAULT_PACKAGES[0];
+            document.getElementById('orderTotalText').textContent = `฿${pkg.price}`;
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const pkgId = document.getElementById('orderPackageSelect').value;
+            const pkg = DEFAULT_PACKAGES.find(p => p.id === pkgId);
+            const username = document.getElementById('orderUsername').value.trim();
+            const contact = document.getElementById('orderContact').value.trim();
+            const note = document.getElementById('orderNote').value.trim();
+            const order = {
+                id: 'PT-' + Date.now().toString().slice(-6),
+                packageName: pkg.name,
+                price: pkg.price,
+                username,
+                contact,
+                note,
+                createdAt: new Date().toLocaleString('th-TH')
+            };
+            const orders = getOrders();
+            orders.unshift(order);
+            localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+
+            const summary = `ออเดอร์: ${order.id}\nแพ็กเกจ: ${order.packageName}\nราคา: ฿${order.price}\nRoblox ID: ${order.username}\nติดต่อ: ${order.contact}${order.note ? '\nหมายเหตุ: ' + order.note : ''}`;
+            document.getElementById('orderSummaryText').textContent = summary;
+            document.getElementById('orderSuccessBox').classList.remove('hidden');
+            e.target.reset();
+            updateTotal();
+        }
+
+        function copyOrderSummary() {
+            const text = document.getElementById('orderSummaryText').textContent;
+            navigator.clipboard.writeText(text).then(() => alert('คัดลอกรายละเอียดออเดอร์แล้ว ส่งให้แอดมินได้เลยครับ!'));
+        }
+
+        // Member UI
+        function openMemberModal() {
+            document.getElementById('memberModal').classList.remove('hidden');
+            document.getElementById('memberModal').classList.add('flex');
+        }
+        function closeMemberModal() {
+            document.getElementById('memberModal').classList.add('hidden');
+            document.getElementById('memberModal').classList.remove('flex');
+        }
+        function handleMemberLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('memberNameInput').value.trim();
+            if (!name) return;
+            localStorage.setItem(STORAGE_MEMBER_KEY, name);
+            updateHeaderMemberUI();
+            closeMemberModal();
+        }
+        function updateHeaderMemberUI() {
+            const name = localStorage.getItem(STORAGE_MEMBER_KEY);
+            const btn = document.getElementById('desktopMemberBtn');
+            if (name && btn) {
+                btn.innerHTML = `<i class="fa-solid fa-user-check text-emerald-400"></i> <span>${name}</span>`;
+            }
+        }
+
+        // Admin Portal
+        function openAdminModal() {
+            document.getElementById('adminPinModal').classList.remove('hidden');
+            document.getElementById('adminPinModal').classList.add('flex');
+            showAdminLoginStep();
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('pinErrorMsg').classList.add('hidden');
+        }
+        function closeAdminPinModal() {
+            document.getElementById('adminPinModal').classList.add('hidden');
+            document.getElementById('adminPinModal').classList.remove('flex');
+        }
+        function openAdminPanel() {
+            closeAdminPinModal();
+            document.getElementById('adminPanelModal').classList.remove('hidden');
+            renderAdminOrders();
+        }
+        function closeAdminPanel() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+        }
+        function renderAdminOrders() {
+            const orders = getOrders();
+            document.getElementById('adminOrdersCount').textContent = orders.length;
+            const list = document.getElementById('adminOrdersList');
+            if (orders.length === 0) {
+                list.innerHTML = '<p class="text-slate-500 text-center py-6">ยังไม่มีรายการคำสั่งซื้อในเครื่องนี้</p>';
+                return;
+            }
+            list.innerHTML = orders.map(o => `
+                <div class="p-4 rounded-2xl bg-[#0b0718] border border-purple-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold text-white">${o.id} • ${o.packageName} <span class="text-pink-400">฿${o.price}</span></p>
+                        <p class="text-xs text-slate-400">Roblox: ${o.username} | ติดต่อ: ${o.contact} ${o.note ? '| ' + o.note : ''}</p>
+                    </div>
+                    <span class="text-[11px] text-slate-500">${o.createdAt}</span>
+                </div>
+            `).join('');
+        }
+        function clearAllOrders() {
+            if (confirm('ยืนยันล้างรายการคำสั่งซื้อทั้งหมด?')) {
+                localStorage.removeItem(STORAGE_ORDERS_KEY);
+                renderAdminOrders();
+            }
+        }
+        function togglePinVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === getAdminPin()) {
+                openAdminPanel();
+            } else {
+                document.getElementById('pinErrorMsg').classList.remove('hidden');
+            }
+        }
+        function showAdminRecoveryStep() {
+            document.getElementById('adminLoginStep').classList.add('hidden');
+            document.getElementById('adminRecoveryStep').classList.remove('hidden');
+        }
+        function showAdminLoginStep() {
+            document.getElementById('adminRecoveryStep').classList.add('hidden');
+            document.getElementById('adminLoginStep').classList.remove('hidden');
+        }
+        function handleAdminRecovery(e) {
+            e.preventDefault();
+            const code = document.getElementById('recoveryCodeInput').value.trim();
+            const newPin = document.getElementById('recoveryNewPinInput').value.trim();
+            const err = document.getElementById('recoveryErrorMsg');
+            const ok = document.getElementById('recoverySuccessMsg');
+            err.classList.add('hidden');
+            ok.classList.add('hidden');
+            if (code !== RECOVERY_CODE) {
+                err.textContent = 'รหัสกู้คืนไม่ถูกต้อง';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (!/^\d{8}$/.test(newPin)) {
+                err.textContent = 'กรุณาตั้ง PIN เป็นตัวเลข 8 หลักเท่านั้น';
+                err.classList.remove('hidden');
+                return;
+            }
+            localStorage.setItem(STORAGE_PIN_KEY, newPin);
+            ok.textContent = 'ตั้งรหัส PIN ใหม่สำเร็จ! กำลังเข้าสู่ระบบ...';
+            ok.classList.remove('hidden');
+            setTimeout(openAdminPanel, 800);
+        }
+
         function navigateToAdminPortal() {
             if (window.location.hash !== '#admin') {
                 window.location.hash = '#admin';
@@ -134,24 +564,17 @@
                 openAdminModal();
             }
         }
-
         function backToStorefront() {
             closeAdminPinModal();
-            if (typeof closeAdminPanel === 'function') {
-                closeAdminPanel();
-            }
+            closeAdminPanel();
             if (window.location.hash === '#admin') {
                 history.replaceState(null, '', window.location.pathname + window.location.search);
             }
         }
-
         function logoutAdminPortal() {
-            if (typeof closeAdminPanel === 'function') {
-                closeAdminPanel();
-            }
+            closeAdminPanel();
             openAdminModal();
         }
-
         function handleAdminHashRoute() {
             if (window.location.hash === '#admin') {
                 openAdminModal();
@@ -169,9 +592,7 @@
         // Initialize Page
         renderPackagesGrid('all');
         populatePackageDropdown();
-        syncFeaturedCards();
         updateTotal();
-        updateAdminBadge();
         updateHeaderMemberUI();
         handleAdminHashRoute();
     </script>
